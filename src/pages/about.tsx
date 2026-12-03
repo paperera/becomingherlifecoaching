@@ -1,24 +1,56 @@
+import { CalendarDays, Mail } from 'lucide-react';
 import { Link } from 'wouter';
-import { ArrowRight } from 'lucide-react';
 
 export default function AboutPage() {
   return <main className="inner-page">
     <section className="inner-hero about-hero">
-      <div className="inner-copy"><div className="eyebrow">A little about the person beside you</div><h1>Meet <em>Melanie Abney.</em></h1><p>A thoughtful place to share the story behind Becoming Her—and the values that guide the work.</p></div>
-      <div className="inner-image"><img src={`${import.meta.env.BASE_URL}threshold-still-life.png`} alt="A sunlit threshold with a flowering branch" width="1024" height="768" /></div>
-    </section>
-    <section className="section story-grid">
-      <div><div className="section-kicker">Melanie’s story</div><h2>Make this space <em>your own.</em></h2></div>
-      <div className="story-copy">
-        <p className="template-note"><strong>Template prompt — replace before publishing.</strong> Add Melanie’s verified personal story here, in her own words. Share only details she has approved for public use.</p>
-        <p><strong>What brought you to this work?</strong><br />[Add a concise, truthful account of Melanie’s path to life coaching.]</p>
-        <p><strong>What matters in your approach?</strong><br />[Describe the values and boundaries Melanie actually brings to coaching.]</p>
+      <div className="inner-copy">
+        <div className="eyebrow">About the Coach</div>
+        <h1>Meet Coach <em>Melanie Abney</em></h1>
+      </div>
+      <div className="inner-image about-photo-placeholder" role="img" aria-label="Portrait of Melanie Abney to be added">
+        <span>Melanie’s photo</span>
       </div>
     </section>
-    <section className="section values-band"><div className="section-kicker">The feeling we’re making room for</div><h2>Curiosity over judgment.<br /><em>Progress at your pace.</em></h2><p>These are guiding ideas for this site—not claims about a specific outcome. Replace or refine them to reflect Melanie’s real practice.</p></section>
-    <section className="section credentials">
-      <div className="credential-number">01</div><div><div className="section-kicker">Background & training</div><h2>Only the <em>verified details.</em></h2><p className="template-note"><strong>Template prompt:</strong> List relevant education, training, credentials, memberships, or experience only after confirming names, dates, and current status. Remove this prompt when verified content is ready.</p></div>
+
+    <section className="section story-grid">
+      <div>
+        <div className="section-kicker">My story</div>
+        <h2>Guided by experience.<br /><em>Called to serve.</em></h2>
+      </div>
+      <div className="story-copy">
+        <p>After 20 years in education as a School Counselor, I spent years guiding students through challenges, helping them find their voices, and supporting their emotional growth. Over time, God began stirring a deeper calling within me—a desire to walk alongside women in a more personal and spiritual way.</p>
+        <p>Through my coaching practice, I create a warm and inviting space where women can feel seen, valued, and supported. Becoming Her Life Coaching is a space for women to slow down, reconnect with God, and move forward with greater confidence and clarity.</p>
+        <p>I believe that true confidence isn’t about striving and performing—it’s about resting in the truth of God’s Word and allowing His Spirit to renew our minds and hearts. My coaching framework brings together faith, spiritual insight, and purposeful guidance to help women be all that God created them to be.</p>
+      </div>
     </section>
-    <section className="section cta"><div className="section-kicker">Continue exploring</div><h2>Start with what feels <em>right.</em></h2><p>Learn what life coaching can involve, or browse a few answers before deciding whether to reach out.</p><Link className="button" href="/coaching" data-testid="link-about-coaching">Explore coaching <ArrowRight size={15} /></Link></section>
+
+    <section className="section quick-links">
+      <div className="quick-links-heading">
+        <div className="section-kicker">Quick Links</div>
+        <h2>Take the next <em>step.</em></h2>
+      </div>
+      <div className="quick-links-list">
+        <Link href="/contact?booking=discovery" className="quick-link">
+          <CalendarDays size={22} aria-hidden="true" />
+          <span>Book a discovery call</span>
+        </Link>
+        <Link href="/contact?booking=session" className="quick-link">
+          <CalendarDays size={22} aria-hidden="true" />
+          <span>Book a coaching session</span>
+        </Link>
+      </div>
+    </section>
+
+    <section className="section about-contact">
+      <div>
+        <div className="section-kicker">Contact</div>
+        <h2>Melanie <em>Abney</em></h2>
+      </div>
+      <Link href="/contact" className="about-email">
+        <Mail size={20} aria-hidden="true" />
+        Contact Melanie
+      </Link>
+    </section>
   </main>;
 }

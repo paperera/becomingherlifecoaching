@@ -1,31 +1,80 @@
-import { Link } from 'wouter';
-import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { CalendarDays, Mail } from 'lucide-react';
+
+const bookingOptions = [
+  {
+    id: 'discovery',
+    label: 'Discovery call',
+    description: 'Start with a free conversation and explore whether coaching feels right for you.',
+    url: 'https://calendly.com/mabney-peace-col/coaching-consultation',
+  },
+  {
+    id: 'session',
+    label: 'Coaching session',
+    description: 'Choose a time to book a coaching session with Melanie.',
+    url: 'https://calendly.com/mabney-peace-col/30min',
+  },
+] as const;
 
 export default function ContactPage() {
+  const [selectedBookingId, setSelectedBookingId] = useState<(typeof bookingOptions)[number]['id']>(() => (
+    new URLSearchParams(window.location.search).get('booking') === 'session' ? 'session' : 'discovery'
+  ));
+  const selectedBooking = bookingOptions.find(({ id }) => id === selectedBookingId);
+
+  if (!selectedBooking) {
+    throw new Error(`Unknown booking option: ${selectedBookingId}`);
+  }
+
+  const calendlyUrl = `${selectedBooking.url}?embed_type=Inline&hide_gdpr_banner=1&background_color=faf7f0&text_color=292c3d&primary_color=c63c78`;
+
   return <main className="inner-page">
-    <section className="inner-hero contact-hero">
-      <div className="inner-copy"><div className="eyebrow">A gentle next step</div><h1>Let’s make room for a <em>conversation.</em></h1><p>This page is a contact and booking template. Add Melanie’s real destination before inviting anyone to reach out.</p></div>
-      <div className="inner-image"><img src={`${import.meta.env.BASE_URL}threshold-still-life.png`} alt="An open doorway and flowering branch in warm daylight" width="1024" height="768" /></div>
-    </section>
-    <section className="section contact-layout">
-      <div><div className="section-kicker">Contact details</div><h2>Make the next step <em>clear.</em></h2><p>Use the prompts below to add verified contact details or a real booking destination. No contact details have been invented.</p></div>
-      <div className="contact-details">
-        <div className="template-note"><strong>Template prompt — replace before publishing.</strong><br />Booking destination: [Add Melanie’s verified booking URL, if one exists.]</div>
-        <div className="template-note"><strong>Alternative contact:</strong><br />[Add a verified email address or other approved contact method, if available.]</div>
-        <p className="quiet-note">Remove any options that are not in use. Confirm what happens after someone makes contact and how quickly they can expect a reply.</p>
+    <section className="section booking-section" aria-labelledby="booking-title">
+      <div className="booking-heading">
+        <div className="section-kicker">Booking</div>
+        <h2 id="booking-title">Choose your <em>next step.</em></h2>
+        <p>Select a booking option to see available times.</p>
+      </div>
+
+      <div className="booking-options" aria-label="Booking options">
+        {bookingOptions.map((option) => (
+          <button
+            key={option.id}
+            className={`booking-option${selectedBookingId === option.id ? ' selected' : ''}`}
+            type="button"
+            aria-pressed={selectedBookingId === option.id}
+            onClick={() => setSelectedBookingId(option.id)}
+          >
+            <CalendarDays size={21} aria-hidden="true" />
+            <span>{option.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="booking-calendar">
+        <div className="booking-calendar-heading">
+          <h3>{selectedBooking.label}</h3>
+          <p>{selectedBooking.description}</p>
+        </div>
+        <iframe
+          key={selectedBooking.id}
+          title={`${selectedBooking.label} booking calendar`}
+          src={calendlyUrl}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
       </div>
     </section>
-    <section className="section form-template">
-      <div className="section-kicker">Optional enquiry form</div><h2>Form template, <em>not connected.</em></h2>
-      <p>This example is intentionally non-submitting. It does not send, store, or display a success message. Connect it to an approved destination before enabling it.</p>
-      <form className="template-form" onSubmit={(event) => event.preventDefault()} aria-describedby="form-status">
-        <label>Your name<input type="text" name="name" placeholder="Add a name" disabled data-testid="input-contact-name" /></label>
-        <label>Your email<input type="email" name="email" placeholder="Add an email address" disabled data-testid="input-contact-email" /></label>
-        <label>What would you like to ask?<textarea name="message" rows={4} placeholder="Add a short note" disabled data-testid="input-contact-message" /></label>
-        <button type="button" className="button" disabled aria-disabled="true" data-testid="button-contact-disabled">Form not connected <ArrowRight size={15} /></button>
-        <p id="form-status" className="quiet-note">Template preview only. Fields are disabled and no message can be sent.</p>
-      </form>
+
+    <section className="section contact-email-section">
+      <div>
+        <div className="section-kicker">Prefer email?</div>
+        <h2>Get in <em>touch.</em></h2>
+      </div>
+      <div className="about-email contact-email-text">
+        <Mail size={20} aria-hidden="true" />
+        mabney.peace.col@gmail.com
+      </div>
     </section>
-    <section className="section cta"><div className="section-kicker">Keep exploring</div><h2>No rush to <em>decide.</em></h2><p>You can return to the coaching overview or read answers to common questions while contact details are being confirmed.</p><Link className="button" href="/faq" data-testid="link-contact-faq">Read the questions <ArrowRight size={15} /></Link></section>
   </main>;
 }

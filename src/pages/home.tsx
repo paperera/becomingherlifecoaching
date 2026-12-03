@@ -1,27 +1,89 @@
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDown, ArrowRight, Pause, Play } from 'lucide-react';
 import { Link } from 'wouter';
+
+const brandSlides = [
+  {
+    src: 'becoming-her-brand.png',
+    alt: 'Becoming Her Life Coaching — Walk Confidently and Boldly in Your Calling',
+  },
+  {
+    src: 'becoming-her-brand-card.png',
+    alt: 'Becoming Her Life Coaching brand artwork featuring Melanie Abney and contact information',
+  },
+];
+
+function BrandArtworkCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotionPreference = () => setPrefersReducedMotion(motionPreference.matches);
+    motionPreference.addEventListener('change', updateMotionPreference);
+    return () => motionPreference.removeEventListener('change', updateMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    if (paused || prefersReducedMotion) return;
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % brandSlides.length);
+    }, 6000);
+
+    return () => window.clearInterval(intervalId);
+  }, [paused, prefersReducedMotion]);
+
+  return (
+    <div className="hero-visual hero-brand-visual" role="group" aria-label="Becoming Her brand images">
+      <div className="hero-brand-art-frame">
+        {brandSlides.map((slide, index) => (
+          <img
+            key={slide.src}
+            className={`hero-brand-slide${index === activeIndex ? ' active' : ''}`}
+            src={`${import.meta.env.BASE_URL}${slide.src}`}
+            alt={index === activeIndex ? slide.alt : ''}
+            aria-hidden={index !== activeIndex}
+            width={index === 0 ? 768 : 1152}
+            height={768}
+            fetchPriority={index === 0 ? 'high' : undefined}
+          />
+        ))}
+      </div>
+      {!prefersReducedMotion && (
+        <button
+          className="hero-carousel-toggle"
+          type="button"
+          aria-label={paused ? 'Resume image rotation' : 'Pause image rotation'}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+        </button>
+      )}
+    </div>
+  );
+}
 
 export default function HomePage() {
   return <main>
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <div className="eyebrow reveal">A life that feels like yours</div>
-        <h1 className="reveal-delay" id="hero-title">You’re allowed to want <em>more.</em></h1>
-        <p className="reveal-delay">More room to hear yourself. More courage to choose what matters. A next chapter that begins with one honest question: what do I want now?</p>
+        <div className="eyebrow reveal">Our Mission</div>
+        <h1 className="reveal-delay" id="hero-title">Walk Confidently and Boldly <em>in Your Calling</em></h1>
+        <p className="reveal-delay">To empower Christian women to overcome patterns of self-doubt and self-sabotage by rediscovering their identity in Christ, rebuilding their confidence, and embracing the purpose God designed for them.</p>
         <p className="coach-byline">Life coaching with Melanie Abney</p>
         <div className="hero-actions reveal-delay">
           <Link className="button" href="/coaching" data-testid="link-home-coaching">Explore the approach <ArrowRight size={15} /></Link>
           <Link className="text-link" href="/about" data-testid="link-home-about">Meet Melanie</Link>
         </div>
       </div>
-      <div className="hero-visual">
-        <img src={`${import.meta.env.BASE_URL}threshold-still-life.png`} alt="Late-afternoon light falling across an open doorway and a blossoming branch" width="1024" height="768" fetchPriority="high" />
-        <div className="hero-stamp" aria-hidden="true">There is<br />another way<br />forward</div>
-        <div className="hero-note">A little space to begin again.</div>
-      </div>
+      <BrandArtworkCarousel />
     </section>
-    <div className="ticker" aria-label="Clarity, confidence, and self-trust">
-      <span>Clarity <i /></span><span>Confidence <i /></span><span>Self-trust <i /></span><span>Room to become <i /></span>
+    <div className="ticker" aria-label="Identity, confidence, clarity, and purpose">
+      <span>Identity <i /></span><span>Confidence <i /></span><span>Clarity <i /></span><span>Purpose <i /></span>
     </div>
     <section className="section intro" id="approach">
       <div><div className="section-kicker">A gentle place to start</div><h2>You don’t have to have it all figured <em>out.</em></h2></div>
@@ -56,19 +118,11 @@ export default function HomePage() {
       <div><div className="section-kicker" style={{ color: '#edc75e' }}>A note on coaching</div><h2>Supportive, practical, and centered on <em>you.</em></h2></div>
       <div className="truth-copy"><p>Life coaching is a collaborative process for reflection, goal-setting, and personal growth. A coach may ask questions, listen, and help you consider options and actions that align with your own priorities.</p><p>It isn’t therapy, medical care, or a promise of specific results. If you need mental-health support, a licensed professional can help you find care suited to your needs.</p><div className="truth-note">No fixing. No one-size-fits-all path. Just a place to begin.</div></div>
     </section>
-    <section className="section faq" id="questions">
-      <div className="faq-intro"><div className="section-kicker">Good to know</div><h2>A few things you might be <em>wondering.</em></h2><p>It’s okay to have questions before taking a next step. Here are a few starting points.</p><Link className="text-link" href="/faq" data-testid="link-home-faq">Visit all questions</Link></div>
-      <div className="faq-list">
-        <details><summary data-testid="faq-home-question-1">What kinds of things can coaching help me explore?</summary><p>People bring many kinds of questions to coaching: transitions, confidence, boundaries, goals, or a desire to feel more aligned with their choices. Your priorities shape the conversation.</p></details>
-        <details><summary data-testid="faq-home-question-2">Do I need a clear goal before I begin?</summary><p>No. You can arrive with a question, a feeling, or simply a sense that you’re ready for something to shift. Getting clearer can be part of the process.</p></details>
-        <details><summary data-testid="faq-home-question-3">What happens in a coaching conversation?</summary><p>Coaching is generally a collaborative conversation. You bring what’s on your mind; together, you can reflect, explore possibilities, and consider actions that feel right for you.</p></details>
-      </div>
-    </section>
     <section className="section cta" id="begin">
       <div className="section-kicker">Your next chapter can start quietly</div><h2>You don’t need the whole map.<br /><em>Just a place to begin.</em></h2>
       <p>Take a moment with the approach, return to a question that stayed with you, or simply let the idea settle. Your next step belongs to you.</p>
       <Link className="button" href="/contact" data-testid="link-home-contact">Explore a next step <ArrowDown size={15} /></Link>
-      <p className="cta-small">Contact and booking details are a template to complete before publishing.</p>
+      <p className="cta-small">Choose a discovery call or coaching session time that feels right for you.</p>
     </section>
   </main>;
 }

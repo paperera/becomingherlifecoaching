@@ -6,7 +6,7 @@ const pages = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Melanie' },
   { href: '/coaching', label: 'Coaching' },
-  { href: '/faq', label: 'Questions' },
+  { href: '/package', label: 'Packages' },
   { href: '/contact', label: 'Contact' },
 ];
 

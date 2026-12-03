@@ -8,7 +8,7 @@ import { SiteShell } from '@/components/site-shell';
 import HomePage from '@/pages/home';
 import AboutPage from '@/pages/about';
 import CoachingPage from '@/pages/coaching';
-import FaqPage from '@/pages/faq';
+import PackagePage from '@/pages/package';
 import ContactPage from '@/pages/contact';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
@@ -23,19 +23,19 @@ const routeMeta: Record<string, { title: string; description: string }> = {
   },
   '/about': {
     title: 'About Melanie Abney | Becoming Her',
-    description: 'Learn about Melanie Abney and Becoming Her Life Coaching. This editable story page includes prompts for verified background and personal details.',
+    description: 'Meet Coach Melanie Abney, learn about her faith-centered coaching approach, and find quick links to book a session or discovery call.',
   },
   '/coaching': {
     title: 'Life Coaching | Becoming Her with Melanie Abney',
-    description: 'Explore what life coaching can involve, with clearly marked prompts for Melanie Abney’s confirmed offers, formats, and prices.',
+    description: 'Explore identity, confidence, clarity, and purpose with Becoming Her Life Coaching, and take the next step with Coach Melanie Abney.',
   },
-  '/faq': {
-    title: 'Life Coaching Questions | Becoming Her',
-    description: 'Find thoughtful answers to common questions about life coaching, expectations, boundaries, and next steps.',
+  '/package': {
+    title: 'Coaching Package | Becoming Her Life Coaching',
+    description: 'Explore the Becoming Her on Purpose coaching package, what’s included, investment options, and book a coaching session.',
   },
   '/contact': {
     title: 'Contact & Booking | Becoming Her',
-    description: 'A contact and booking template for Becoming Her Life Coaching. Add Melanie Abney’s verified contact or booking destination before publishing.',
+    description: 'Choose a free discovery call or coaching session and book directly with Becoming Her Life Coaching.',
   },
 };
 
@@ -69,7 +69,7 @@ function Router() {
           <Route path="/" component={HomePage} />
           <Route path="/about" component={AboutPage} />
           <Route path="/coaching" component={CoachingPage} />
-          <Route path="/faq" component={FaqPage} />
+          <Route path="/package" component={PackagePage} />
           <Route path="/contact" component={ContactPage} />
           <Route component={NotFound} />
         </Switch>
